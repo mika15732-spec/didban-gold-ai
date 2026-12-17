@@ -8,132 +8,169 @@
 <title>دیدبان طلا | DIDBAN GOLD AI</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#0b1220;color:#f5f6fa;
- font-family:Tahoma,Arial,sans-serif;font-size:15px;
-}
-header{
- padding:25px 20px;background:#111c2d;
- border-bottom:1px solid #293950;
-}
-.brand{color:#e7bd62;font-size:13px;letter-spacing:1px}
-h1{font-size:27px;margin:12px 0}
-.subtitle{color:#aab8ca;font-size:13px}
-main{max-width:650px;margin:auto;padding:17px}
-.notice{
- background:#382d19;color:#f5d99c;padding:15px;
- border-radius:14px;font-size:13px;line-height:2;
- border:1px solid #70572b;
-}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{
- background:#172438;border:1px solid #2b3c54;
- border-radius:17px;padding:19px;margin-top:14px;
-}
-.label{font-size:13px;color:#aab8ca}
-.value{font-size:27px;color:#e7bd62;margin-top:12px}
-h2{font-size:18px;margin:0 0 15px}
-p,li{line-height:2}
-nav{display:flex;gap:8px;margin:17px 0}
-nav button{
- flex:1;background:#263750;color:#fff;
- border:0;border-radius:12px;padding:15px 5px;
- font-size:13px;font-weight:bold;
-}
-nav button.active{background:#e7bd62;color:#172033}
-.panel{display:none}
-.panel.active{display:block}
-.small{font-size:13px;color:#aab8ca;line-height:2}
-.status{color:#8ed6ad;font-weight:bold;font-size:16px}
+body{margin:0;background:#0b1220;color:#f5f6fa;font-family:Tahoma,Arial}
+header{padding:24px 18px;background:#111c2d;border-bottom:1px solid #293950}
+.brand{color:#e7bd62;font-size:13px}
+h1{font-size:26px;margin:12px 0}
+.subtitle,.small,.label{color:#aab8ca;font-size:13px;line-height:2}
+main{max-width:650px;margin:auto;padding:16px}
+.notice{background:#382d19;color:#f5d99c;padding:14px;border-radius:13px;font-size:12px;line-height:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#172438;border:1px solid #2b3c54;border-radius:16px;padding:17px;margin-top:13px}
+.value{font-size:25px;color:#e7bd62;margin-top:9px}
+.status{color:#8ed6ad}
+nav{display:flex;gap:7px;margin:16px 0}
+button{border:0;border-radius:11px;padding:13px 8px;font-weight:bold;font-size:12px}
+nav button{flex:1;background:#263750;color:white}
+nav button.active,.period button.active{background:#e7bd62;color:#172033}
+.panel{display:none}.panel.active{display:block}
+.period{display:flex;gap:7px;margin:12px 0}
+.period button{flex:1;background:#263750;color:#fff}
+canvas{width:100%;height:230px;display:block}
+.chart-info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 footer{text-align:center;color:#8190a5;font-size:12px;padding:25px}
-@media(max-width:360px){
- h1{font-size:23px}
- .value{font-size:23px}
- nav button{font-size:11px;padding:13px 3px}
-}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">DIDBAN GOLD AI</div>
- <h1>دیدبان طلا</h1>
- <div class="subtitle">اول یادگیری، بعد تحلیل، همیشه مدیریت ریسک</div>
+<div class="brand">DIDBAN GOLD AI</div>
+<h1>دیدبان طلا</h1>
+<div class="subtitle">اول یادگیری، بعد تحلیل، همیشه مدیریت ریسک</div>
 </header>
-
 <main>
- <div class="notice">
- نسخه آموزشی و آزمایشی است. قیمت‌ها و اطلاعات فعلی نمونه هستند و به بازار واقعی یا صرافی متصل نیستند.
- </div>
+<div class="notice">
+نسخه آموزشی و آزمایشی است. نمودار و قیمت‌های این صفحه ساختگی هستند و به بازار واقعی یا صرافی متصل نیستند.
+</div>
 
- <div class="grid">
-  <div class="card">
-   <div class="label">سرمایه مجازی</div>
-   <div class="value">$10,000</div>
-  </div>
-  <div class="card">
-   <div class="label">وضعیت سامانه</div>
-   <div class="value status">آموزشی</div>
-  </div>
- </div>
+<div class="grid">
+<div class="card">
+<div class="label">سرمایه مجازی</div>
+<div class="value">$10,000</div>
+</div>
+<div class="card">
+<div class="label">وضعیت سامانه</div>
+<div class="value status" style="font-size:17px">آموزشی</div>
+</div>
+</div>
 
- <nav>
-  <button class="active" onclick="showTab('home',this)">نمای کلی</button>
-  <button onclick="showTab('learn',this)">آموزش</button>
-  <button onclick="showTab('risk',this)">مدیریت ریسک</button>
- </nav>
+<nav>
+<button class="active" onclick="tab('home',this)">نمای کلی</button>
+<button onclick="tab('learn',this)">آموزش</button>
+<button onclick="tab('risk',this)">مدیریت ریسک</button>
+</nav>
 
- <section id="home" class="panel active">
-  <div class="card">
-   <h2>طلا | XAU/USD</h2>
-   <div class="label">قیمت نمونه و غیرزنده</div>
-   <div class="value">$2,350.00</div>
-   <p class="small">این عدد فقط برای نمایش داشبورد است.</p>
-  </div>
-  <div class="card">
-   <h2>موتور تحلیل هوشمند</h2>
-   <div class="status">در حال توسعه</div>
-   <p class="small">اتصال داده و آزمایش موتور تحلیل در مراحل بعد انجام می‌شود.</p>
-  </div>
- </section>
+<section id="home" class="panel active">
+<div class="card">
+<h3>نمودار آموزشی طلا | XAU/USD</h3>
+<div class="chart-info">
+<span class="label">قیمت نمونه</span>
+<strong class="value" id="price">$2,350.00</strong>
+</div>
+<div class="period">
+<button class="active" onclick="changePeriod(0,this)">۱۵ دقیقه</button>
+<button onclick="changePeriod(1,this)">۱ ساعت</button>
+<button onclick="changePeriod(2,this)">۴ ساعت</button>
+</div>
+<canvas id="chart"></canvas>
+<p class="small" id="periodText">نمایش داده‌های ساختگی در بازه ۱۵ دقیقه</p>
+</div>
+<div class="card">
+<h3>موتور تحلیل هوشمند</h3>
+<div class="status">در حال توسعه</div>
+<p class="small">تحلیل خودکار هنوز فعال نیست. این نمودار فقط برای آموزش و آشنایی با محیط برنامه است.</p>
+</div>
+</section>
 
- <section id="learn" class="panel">
-  <div class="card">
-   <h2>آموزش ابزارهای تحلیل</h2>
-   <p><b>EMA</b></p>
-   <p class="small">میانگین متحرک نمایی برای بررسی روند قیمت.</p>
-   <p><b>RSI</b></p>
-   <p class="small">شاخصی برای بررسی قدرت و شتاب حرکت قیمت.</p>
-   <p><b>مدیریت ریسک</b></p>
-   <p class="small">آشنایی با زیان احتمالی و محدودیت‌های شبیه‌سازی.</p>
-  </div>
- </section>
+<section id="learn" class="panel">
+<div class="card">
+<h3>آموزش ابزارهای تحلیل</h3>
+<p><b>EMA</b></p>
+<p class="small">میانگین متحرک نمایی برای بررسی روند قیمت.</p>
+<p><b>RSI</b></p>
+<p class="small">شاخصی برای بررسی قدرت حرکت قیمت.</p>
+<p><b>نمودار قیمت</b></p>
+<p class="small">نمایش تغییرات قیمت در طول زمان.</p>
+</div>
+</section>
 
- <section id="risk" class="panel">
-  <div class="card">
-   <h2>قوانین ایمنی پروژه</h2>
-   <ul>
-    <li>استفاده فقط از سرمایه مجازی.</li>
-    <li>عدم اتصال به حساب صرافی.</li>
-    <li>عدم انجام معامله واقعی.</li>
-    <li>عدم استفاده از اهرم و مارتینگل.</li>
-    <li>نتایج آزمایشی تضمین‌کننده آینده نیستند.</li>
-   </ul>
-  </div>
- </section>
- <footer>DIDBAN GOLD AI · نسخه آزمایشی موبایل</footer>
+<section id="risk" class="panel">
+<div class="card">
+<h3>قوانین ایمنی پروژه</h3>
+<p class="small">• فقط سرمایه مجازی استفاده می‌شود.</p>
+<p class="small">• هیچ اتصال به حساب صرافی وجود ندارد.</p>
+<p class="small">• معامله واقعی و اهرم فعال نیست.</p>
+<p class="small">• داده‌ها و نتایج این نسخه ساختگی هستند.</p>
+</div>
+</section>
+
+<footer>DIDBAN GOLD AI · نسخه سوم آزمایشی</footer>
 </main>
 
 <script>
-function showTab(id,button){
- document.querySelectorAll('.panel').forEach(
-  x=>x.classList.remove('active')
- );
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(
-  x=>x.classList.remove('active')
- );
- button.classList.add('active');
+function tab(id,button){
+document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+button.classList.add('active');
+if(id==='home') drawChart(currentPeriod);
 }
+
+const datasets=[
+[2340,2345,2342,2350,2347,2353,2349,2355,2351,2358,2354,2360,2356,2350,2354,2362,2358,2350],
+[2318,2325,2322,2330,2327,2335,2332,2340,2337,2344,2341,2350,2346,2353,2350,2358,2354,2350],
+[2280,2290,2285,2300,2295,2310,2305,2320,2315,2330,2325,2340,2335,2350,2345,2360,2355,2350]
+];
+const labels=['۱۵ دقیقه','۱ ساعت','۴ ساعت'];
+let currentPeriod=0;
+
+function changePeriod(index,button){
+currentPeriod=index;
+document.querySelectorAll('.period button').forEach(x=>x.classList.remove('active'));
+button.classList.add('active');
+document.getElementById('periodText').textContent='نمایش داده‌های ساختگی در بازه '+labels[index];
+drawChart(index);
+}
+
+function drawChart(index){
+const canvas=document.getElementById('chart');
+if(!canvas)return;
+const ctx=canvas.getContext('2d');
+const w=canvas.clientWidth;
+const h=230;
+const ratio=window.devicePixelRatio||1;
+canvas.width=w*ratio;
+canvas.height=h*ratio;
+ctx.scale(ratio,ratio);
+ctx.clearRect(0,0,w,h);
+const data=datasets[index];
+const min=Math.min(...data)-10;
+const max=Math.max(...data)+10;
+const x=i=>10+i*(w-20)/(data.length-1);
+const y=v=>h-15-(v-min)*(h-30)/(max-min);
+ctx.strokeStyle='#34445d';
+ctx.lineWidth=1;
+for(let i=0;i<5;i++){
+let yy=15+i*(h-30)/4;
+ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();
+}
+ctx.beginPath();
+data.forEach((v,i)=>i===0?ctx.moveTo(x(i),y(v)):ctx.lineTo(x(i),y(v)));
+ctx.strokeStyle='#e7bd62';
+ctx.lineWidth=2.5;
+ctx.stroke();
+ctx.lineTo(x(data.length-1),h-15);
+ctx.lineTo(x(0),h-15);
+ctx.closePath();
+ctx.fillStyle='rgba(231,189,98,0.10)';
+ctx.fill();
+ctx.beginPath();
+ctx.arc(x(data.length-1),y(data[data.length-1]),4,0,Math.PI*2);
+ctx.fillStyle='#e7bd62';
+ctx.fill();
+document.getElementById('price').textContent='$'+data[data.length-1].toFixed(2);
+}
+window.addEventListener('resize',()=>drawChart(currentPeriod));
+drawChart(0);
 </script>
 </body>
 </html>
