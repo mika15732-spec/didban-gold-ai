@@ -4,88 +4,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#0b1220">
 <title>دیدبان طلا | DIDBAN GOLD AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
-header{padding:25px 18px;background:#101827;border-bottom:1px solid #344052}
-.brand{color:#e7bd62;font-size:12px}
-h1{font-size:25px;margin:10px 0}
-main{padding:16px;max-width:650px;margin:auto}
-.notice{background:#382d19;color:#f5d99c;padding:13px;border-radius:12px;font-size:12px;line-height:2}
-.card{background:#172235;border:1px solid #2c3b52;border-radius:15px;padding:17px;margin-top:13px}
-.label{font-size:12px;color:#a9b7ca}
-.value{font-size:25px;color:#e7bd62;margin-top:10px}
-button{border:0;border-radius:10px;background:#e7bd62;padding:12px;width:100%;font-weight:bold;margin-top:10px}
-nav{display:flex;gap:7px;margin-top:15px}
-nav button{background:#26354b;color:white;font-size:12px}
-nav button.active{background:#e7bd62;color:#111}
-.panel{display:none}.panel.active{display:block}
+body{
+ margin:0;background:#0b1220;color:#f5f6fa;
+ font-family:Tahoma,Arial,sans-serif;font-size:15px;
+}
+header{
+ padding:25px 20px;background:#111c2d;
+ border-bottom:1px solid #293950;
+}
+.brand{color:#e7bd62;font-size:13px;letter-spacing:1px}
+h1{font-size:27px;margin:12px 0}
+.subtitle{color:#aab8ca;font-size:13px}
+main{max-width:650px;margin:auto;padding:17px}
+.notice{
+ background:#382d19;color:#f5d99c;padding:15px;
+ border-radius:14px;font-size:13px;line-height:2;
+ border:1px solid #70572b;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:#172438;border:1px solid #2b3c54;
+ border-radius:17px;padding:19px;margin-top:14px;
+}
+.label{font-size:13px;color:#aab8ca}
+.value{font-size:27px;color:#e7bd62;margin-top:12px}
+h2{font-size:18px;margin:0 0 15px}
 p,li{line-height:2}
-.small{font-size:12px;color:#a9b7ca}
+nav{display:flex;gap:8px;margin:17px 0}
+nav button{
+ flex:1;background:#263750;color:#fff;
+ border:0;border-radius:12px;padding:15px 5px;
+ font-size:13px;font-weight:bold;
+}
+nav button.active{background:#e7bd62;color:#172033}
+.panel{display:none}
+.panel.active{display:block}
+.small{font-size:13px;color:#aab8ca;line-height:2}
+.status{color:#8ed6ad;font-weight:bold;font-size:16px}
+footer{text-align:center;color:#8190a5;font-size:12px;padding:25px}
+@media(max-width:360px){
+ h1{font-size:23px}
+ .value{font-size:23px}
+ nav button{font-size:11px;padding:13px 3px}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="brand">DIDBAN GOLD AI</div>
-<h1>دیدبان طلا</h1>
-<div class="small">اول یادگیری، بعد تحلیل، همیشه مدیریت ریسک</div>
+ <div class="brand">DIDBAN GOLD AI</div>
+ <h1>دیدبان طلا</h1>
+ <div class="subtitle">اول یادگیری، بعد تحلیل، همیشه مدیریت ریسک</div>
 </header>
+
 <main>
-<div class="notice">
-نسخه آزمایشی آموزشی است. قیمت‌ها و اطلاعات این نسخه نمونه هستند و به بازار واقعی یا صرافی متصل نیستند.
-</div>
-<div class="card">
-<div class="label">سرمایه مجازی آغازین</div>
-<div class="value">$10,000</div>
-</div>
-<nav>
-<button class="active" onclick="showTab('home',this)">نمای کلی</button>
-<button onclick="showTab('learn',this)">آموزش</button>
-<button onclick="showTab('risk',this)">مدیریت ریسک</button>
-</nav>
-<section id="home" class="panel active">
-<div class="card">
-<h3>طلا XAU/USD</h3>
-<div class="label">قیمت نمونه و غیرواقعی</div>
-<div class="value">$2,350.00</div>
-<p class="small">این عدد فقط برای نمایش ظاهر داشبورد است و قیمت زنده نیست.</p>
-</div>
-<div class="card">
-<h3>وضعیت موتور تحلیل</h3>
-<p>در انتظار توسعه و آزمایش داده‌های معتبر.</p>
-</div>
-</section>
-<section id="learn" class="panel">
-<div class="card">
-<h3>آشنایی با ابزارها</h3>
-<ul>
-<li>EMA: میانگین متحرک نمایی برای بررسی روند.</li>
-<li>RSI: شاخص سنجش شتاب حرکت قیمت.</li>
-<li>مدیریت ریسک: شناخت و محدودکردن زیان احتمالی.</li>
-</ul>
-</div>
-</section>
-<section id="risk" class="panel">
-<div class="card">
-<h3>قواعد ایمنی</h3>
-<ul>
-<li>فقط سرمایه مجازی استفاده می‌شود.</li>
-<li>هیچ اتصال به حساب صرافی وجود ندارد.</li>
-<li>معامله واقعی و اهرم فعال نیست.</li>
-<li>نتیجه آزمایش تضمین‌کننده آینده نیست.</li>
-</ul>
-</div>
-</section>
-<p class="small" style="text-align:center">DIDBAN GOLD AI — نسخه آموزشی</p>
+ <div class="notice">
+ نسخه آموزشی و آزمایشی است. قیمت‌ها و اطلاعات فعلی نمونه هستند و به بازار واقعی یا صرافی متصل نیستند.
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="label">سرمایه مجازی</div>
+   <div class="value">$10,000</div>
+  </div>
+  <div class="card">
+   <div class="label">وضعیت سامانه</div>
+   <div class="value status">آموزشی</div>
+  </div>
+ </div>
+
+ <nav>
+  <button class="active" onclick="showTab('home',this)">نمای کلی</button>
+  <button onclick="showTab('learn',this)">آموزش</button>
+  <button onclick="showTab('risk',this)">مدیریت ریسک</button>
+ </nav>
+
+ <section id="home" class="panel active">
+  <div class="card">
+   <h2>طلا | XAU/USD</h2>
+   <div class="label">قیمت نمونه و غیرزنده</div>
+   <div class="value">$2,350.00</div>
+   <p class="small">این عدد فقط برای نمایش داشبورد است.</p>
+  </div>
+  <div class="card">
+   <h2>موتور تحلیل هوشمند</h2>
+   <div class="status">در حال توسعه</div>
+   <p class="small">اتصال داده و آزمایش موتور تحلیل در مراحل بعد انجام می‌شود.</p>
+  </div>
+ </section>
+
+ <section id="learn" class="panel">
+  <div class="card">
+   <h2>آموزش ابزارهای تحلیل</h2>
+   <p><b>EMA</b></p>
+   <p class="small">میانگین متحرک نمایی برای بررسی روند قیمت.</p>
+   <p><b>RSI</b></p>
+   <p class="small">شاخصی برای بررسی قدرت و شتاب حرکت قیمت.</p>
+   <p><b>مدیریت ریسک</b></p>
+   <p class="small">آشنایی با زیان احتمالی و محدودیت‌های شبیه‌سازی.</p>
+  </div>
+ </section>
+
+ <section id="risk" class="panel">
+  <div class="card">
+   <h2>قوانین ایمنی پروژه</h2>
+   <ul>
+    <li>استفاده فقط از سرمایه مجازی.</li>
+    <li>عدم اتصال به حساب صرافی.</li>
+    <li>عدم انجام معامله واقعی.</li>
+    <li>عدم استفاده از اهرم و مارتینگل.</li>
+    <li>نتایج آزمایشی تضمین‌کننده آینده نیستند.</li>
+   </ul>
+  </div>
+ </section>
+ <footer>DIDBAN GOLD AI · نسخه آزمایشی موبایل</footer>
 </main>
+
 <script>
 function showTab(id,button){
-document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
-button.classList.add('active');
+ document.querySelectorAll('.panel').forEach(
+  x=>x.classList.remove('active')
+ );
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(
+  x=>x.classList.remove('active')
+ );
+ button.classList.add('active');
 }
 </script>
 </body>
