@@ -3,270 +3,375 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08111f">
-<title>دیدبان طلا | DIDBAN GOLD AI</title>
+<title>DIDBAN GOLD AI | نسخه ۶</title>
 <style>
-:root{--bg:#08111f;--panel:#111e30;--panel2:#17263a;--gold:#e8bd57;--text:#f4f5f7;--muted:#9aabc0;--green:#32c995;--red:#ff6b72}
+:root{
+ --bg:#08111f;--panel:#111e30;--panel2:#192a40;
+ --gold:#e8bd57;--text:#f4f5f7;--muted:#9aabc0;
+ --green:#32c995;--red:#ff6b72;--border:#2b3c53;
+}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#101d30,#070d17);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-header{padding:24px 16px 18px;text-align:center;border-bottom:1px solid #26354a}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial;line-height:1.8}
+body.light{--bg:#edf1f7;--panel:#fff;--panel2:#e7edf5;--text:#172235;--muted:#65748a;--border:#d1dbe8}
+header{text-align:center;padding:23px 15px;border-bottom:1px solid var(--border);background:var(--panel)}
 .logo{font-size:25px;font-weight:bold;color:var(--gold)}
-.subtitle{font-size:12px;color:var(--muted)}
-main{max-width:850px;margin:auto;padding:16px}
-h2{font-size:17px;margin:8px 0 14px;color:var(--gold)}
+.sub{font-size:12px;color:var(--muted)}
+main{max-width:900px;margin:auto;padding:15px}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 0}
+nav button{white-space:nowrap;background:var(--panel2);color:var(--text)}
+nav button.active{background:var(--gold);color:#18202b}
+.page{display:none}.page.active{display:block}
+h2{font-size:17px;color:var(--gold);margin:8px 0 14px}
 h3{font-size:14px;margin:0 0 10px}
+.card,.section{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:15px;margin-bottom:13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card,.section{background:var(--panel);border:1px solid #26364b;border-radius:15px;padding:15px;margin-bottom:13px}
 .stat-label{font-size:12px;color:var(--muted)}
-.stat{font-size:22px;font-weight:bold;margin-top:5px;overflow-wrap:anywhere}
+.stat{font-size:21px;font-weight:bold;overflow-wrap:anywhere}
 .gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}
-label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #344760;background:#0b1727;color:white;font-size:16px}
-button{border:0;border-radius:10px;padding:12px 15px;font-size:14px;font-weight:bold;cursor:pointer}
-.primary{background:var(--gold);color:#17202c;width:100%;margin-top:13px}
-.secondary{background:#263950;color:white}
-.danger{background:#51262e;color:#ffdce0}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px}
+button{border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:bold;cursor:pointer}
+.primary{background:var(--gold);color:#17202c;width:100%;margin-top:12px}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.danger{background:#572b32;color:#fff}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .actions button{flex:1}
-.notice{font-size:12px;color:var(--muted);margin-top:10px}
-#status{padding:10px;border-radius:9px;font-size:13px;margin-top:10px;display:none}
+.notice{font-size:12px;color:var(--muted)}
+#status{display:none;padding:10px;border-radius:9px;font-size:13px;margin-top:10px}
 #status.ok{display:block;background:#12372f;color:#9af0d2}
 #status.error{display:block;background:#49252b;color:#ffc3c6}
-.record{padding:12px 0;border-bottom:1px solid #29384b;display:flex;justify-content:space-between;gap:10px;font-size:13px}
-.record:last-child{border:0}
+.record{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
 .record small{display:block;color:var(--muted)}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+.avatar{width:65px;height:65px;border-radius:50%;background:var(--panel2);border:2px solid var(--gold);display:grid;place-items:center;font-size:27px;margin-bottom:10px}
 canvas{width:100%;height:190px;display:block}
-.empty{text-align:center;color:var(--muted);padding:20px;font-size:13px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">✦ DIDBAN GOLD AI</div>
- <div class="subtitle">دیدبان طلا | داشبورد تمرینی و آموزشی</div>
+ <div class="sub">دیدبان طلا | USER EDITION · نسخه ۶</div>
 </header>
 
 <main>
- <section>
-  <h2>داشبورد عملکرد</h2>
-  <div class="grid">
-   <div class="card"><div class="stat-label">موجودی مجازی</div><div class="stat gold" id="balance">$10,000</div></div>
-   <div class="card"><div class="stat-label">سود و زیان کل</div><div class="stat" id="totalPnl">$0</div></div>
-   <div class="card"><div class="stat-label">تعداد تمرین‌ها</div><div class="stat" id="totalCount">۰</div></div>
-   <div class="card"><div class="stat-label">تمرین‌های مثبت / منفی</div><div class="stat"><span class="green" id="wins">۰</span> / <span class="red" id="losses">۰</span></div></div>
-  </div>
- </section>
+<nav>
+ <button class="active" data-page="home">داشبورد</button>
+ <button data-page="practice">تمرین</button>
+ <button data-page="reports">گزارش عملکرد</button>
+ <button data-page="profile">پروفایل</button>
+ <button data-page="settings">تنظیمات</button>
+</nav>
 
- <section class="section">
-  <h2>ثبت تمرین جدید</h2>
+<section id="home" class="page active">
+ <h2>داشبورد اصلی</h2>
+ <div class="grid">
+  <div class="card"><div class="stat-label">موجودی مجازی</div><div class="stat gold" id="balance">$10,000</div></div>
+  <div class="card"><div class="stat-label">سود و زیان کل</div><div class="stat" id="totalPnl">$0</div></div>
+  <div class="card"><div class="stat-label">تعداد تمرین‌ها</div><div class="stat" id="count">۰</div></div>
+  <div class="card"><div class="stat-label">نرخ تمرین‌های مثبت</div><div class="stat" id="winRate">۰٪</div></div>
+ </div>
+ <div class="section">
+  <h2>خلاصه عملکرد</h2>
+  <div class="grid">
+   <div><div class="stat-label">تمرین مثبت</div><div class="stat green" id="wins">۰</div></div>
+   <div><div class="stat-label">تمرین منفی</div><div class="stat red" id="losses">۰</div></div>
+  </div>
+ </div>
+ <div class="section">
+  <h2>آخرین تمرین‌ها</h2>
+  <div id="recent" class="empty">هنوز تمرینی ثبت نشده است.</div>
+ </div>
+</section>
+
+<section id="practice" class="page">
+ <h2>ثبت تمرین آموزشی</h2>
+ <div class="section">
   <label for="direction">نوع تمرین</label>
   <select id="direction"><option value="buy">خرید (Buy)</option><option value="sell">فروش (Sell)</option></select>
   <label for="entry">قیمت ورود</label>
-  <input id="entry" type="number" inputmode="decimal" placeholder="مثلاً 2350" step="any">
+  <input id="entry" type="number" inputmode="decimal" placeholder="مثلاً 2350">
   <label for="exit">قیمت خروج</label>
-  <input id="exit" type="number" inputmode="decimal" placeholder="مثلاً 2360" step="any">
-  <label for="quantity">تعداد / حجم تمرینی</label>
-  <input id="quantity" type="number" inputmode="decimal" placeholder="مثلاً 1" step="any" min="0">
-  <button class="primary" id="calculate">محاسبه نتیجه تمرین</button>
-  <div class="card" style="margin-top:13px;margin-bottom:0">
-   <div class="stat-label">نتیجه محاسبه‌شده</div>
+  <input id="exit" type="number" inputmode="decimal" placeholder="مثلاً 2360">
+  <label for="quantity">حجم تمرینی</label>
+  <input id="quantity" type="number" inputmode="decimal" placeholder="مثلاً 1" min="0" step="any">
+  <button class="primary" id="calculate">محاسبه نتیجه</button>
+  <div class="card" style="margin-top:13px">
+   <div class="stat-label">نتیجه محاسبه</div>
    <div class="stat gold" id="preview">—</div>
    <button class="primary" id="save">ثبت و ذخیره تمرین</button>
    <div id="status"></div>
   </div>
-  <div class="notice">این محاسبه صرفاً یک تمرین ساده آموزشی است و کارمزد یا شرایط واقعی بازار را در نظر نمی‌گیرد.</div>
- </section>
+  <p class="notice">این بخش فقط برای تمرین و شبیه‌سازی آموزشی است.</p>
+ </div>
+ <div class="section">
+  <h2>تاریخچه کامل</h2>
+  <div id="history" class="empty">هنوز تمرینی ثبت نشده است.</div>
+ </div>
+</section>
 
- <section class="section">
-  <h2>نمودار عملکرد حساب تمرینی</h2>
+<section id="reports" class="page">
+ <h2>گزارش عملکرد</h2>
+ <div class="grid">
+  <div class="card"><div class="stat-label">مجموع سود</div><div class="stat green" id="grossWin">$0</div></div>
+  <div class="card"><div class="stat-label">مجموع زیان</div><div class="stat red" id="grossLoss">$0</div></div>
+  <div class="card"><div class="stat-label">بهترین تمرین</div><div class="stat green" id="best">$0</div></div>
+  <div class="card"><div class="stat-label">ضعیف‌ترین تمرین</div><div class="stat red" id="worst">$0</div></div>
+ </div>
+ <div class="section">
+  <h2>نمودار تغییر موجودی مجازی</h2>
   <canvas id="chart" height="190"></canvas>
-  <div class="notice">نمودار بر اساس تمرین‌های ذخیره‌شده ساخته می‌شود.</div>
- </section>
+  <p class="notice">نمودار بر اساس تمرین‌های ثبت‌شده ساخته شده است.</p>
+ </div>
+</section>
 
- <section class="section">
-  <h2>تاریخچه تمرین‌ها</h2>
-  <div id="history"><div class="empty">هنوز تمرینی ثبت نشده است.</div></div>
- </section>
+<section id="profile" class="page">
+ <h2>پروفایل کاربری</h2>
+ <div class="section">
+  <div class="avatar">👤</div>
+  <label for="username">نام نمایشی</label>
+  <input id="username" maxlength="30" placeholder="نام خود را وارد کن">
+  <label for="userEmail">ایمیل اختیاری</label>
+  <input id="userEmail" type="email" maxlength="80" placeholder="ایمیل">
+  <button class="primary" id="saveProfile">ذخیره پروفایل</button>
+  <p class="notice">اطلاعات پروفایل فقط در مرورگر همین دستگاه ذخیره می‌شود. این بخش هنوز حساب کاربری آنلاین یا ورود امن نیست.</p>
+  <div id="profileStatus" class="notice"></div>
+ </div>
+ <div class="section">
+  <h3>وضعیت حساب تمرینی</h3>
+  <p>نوع حساب: <strong class="gold">آموزشی</strong></p>
+  <p>نسخه برنامه: ۶.۰</p>
+  <p>تعداد تمرین‌ها: <strong id="profileCount">۰</strong></p>
+ </div>
+</section>
 
- <section class="section">
-  <h2>پشتیبان اطلاعات</h2>
-  <p class="notice">برای نگهداری تاریخچه، فایل پشتیبان بگیر. اگر مرورگر اطلاعات سایت را پاک کند، ممکن است اطلاعات ذخیره‌شده از بین برود.</p>
+<section id="settings" class="page">
+ <h2>تنظیمات برنامه</h2>
+ <div class="section">
+  <label for="theme">پوسته برنامه</label>
+  <select id="theme">
+   <option value="dark">تیره</option>
+   <option value="light">روشن</option>
+  </select>
+  <button class="primary" id="saveSettings">ذخیره تنظیمات</button>
+ </div>
+ <div class="section">
+  <h3>پشتیبان اطلاعات</h3>
+  <p class="notice">از تاریخچه تمرین‌ها یک نسخه پشتیبان تهیه کن تا در صورت پاک‌شدن داده‌های مرورگر، امکان بازیابی داشته باشی.</p>
   <div class="actions">
    <button class="secondary" id="backup">دانلود پشتیبان</button>
    <button class="secondary" id="restoreBtn">بازیابی پشتیبان</button>
   </div>
   <input id="restoreFile" type="file" accept=".json,application/json" hidden>
-  <div class="actions">
-   <button class="danger" id="reset">پاک کردن تاریخچه</button>
-  </div>
- </section>
+ </div>
+ <div class="section">
+  <h3>مدیریت داده‌ها</h3>
+  <button class="danger" id="reset">پاک کردن تاریخچه تمرین‌ها</button>
+  <p class="notice">این کار برگشت‌پذیر نیست، مگر اینکه قبلاً فایل پشتیبان گرفته باشی.</p>
+ </div>
+</section>
 </main>
-<footer>DIDBAN GOLD AI · نسخه 5.0 · محیط آموزشی و شبیه‌سازی‌شده</footer>
+<footer>DIDBAN GOLD AI · نسخه ۶.۰ · محیط آموزشی و شبیه‌سازی‌شده</footer>
 
 <script>
-const KEY = "didban_records";
-const START_BALANCE = 10000;
-let records = [];
-let lastCalculation = null;
+const KEY="didban_records";
+const PROFILE_KEY="didban_profile";
+const SETTINGS_KEY="didban_settings";
+const START=10000;
+const $=id=>document.getElementById(id);
+let records=[];
+let pending=null;
 
-const $ = id => document.getElementById(id);
-const money = n => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:4});
-const fa = n => Number(n).toLocaleString("fa-IR");
+const money=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:2});
+const fa=n=>Number(n).toLocaleString("fa-IR");
 
-function showStatus(message, type="ok"){
- const box=$("status");
- box.textContent=message;
- box.className=type;
-}
-
-function normalizeRecord(r){
- if(!r || typeof r!=="object") return null;
- const direction = r.direction==="sell" ? "sell" : "buy";
- const entry=Number(r.entry), exit=Number(r.exit), quantity=Number(r.quantity);
- if(!Number.isFinite(entry)||!Number.isFinite(exit)||!Number.isFinite(quantity)||quantity<=0) return null;
- const pnl=direction==="buy"?(exit-entry)*quantity:(entry-exit)*quantity;
+function normalize(r){
+ if(!r||typeof r!=="object")return null;
+ const direction=r.direction==="sell"?"sell":"buy";
+ const entry=Number(r.entry),exit=Number(r.exit),quantity=Number(r.quantity);
+ if(!Number.isFinite(entry)||!Number.isFinite(exit)||!Number.isFinite(quantity)||entry<=0||exit<=0||quantity<=0)return null;
  return {
-  id:String(r.id || (Date.now()+Math.random())),
-  direction,entry,exit,quantity,pnl,
-  createdAt:r.createdAt || new Date().toISOString()
+  id:String(r.id||Date.now()+Math.random()),
+  direction,entry,exit,quantity,
+  pnl:direction==="buy"?(exit-entry)*quantity:(entry-exit)*quantity,
+  createdAt:r.createdAt||new Date().toISOString()
  };
 }
 
-function loadRecords(){
+function load(){
  try{
-  const raw=localStorage.getItem(KEY);
-  if(!raw) return [];
-  const parsed=JSON.parse(raw);
-  const list=Array.isArray(parsed)?parsed:(Array.isArray(parsed.records)?parsed.records:[]);
-  return list.map(normalizeRecord).filter(Boolean);
+  const raw=JSON.parse(localStorage.getItem(KEY)||"[]");
+  const list=Array.isArray(raw)?raw:(Array.isArray(raw.records)?raw.records:[]);
+  return list.map(normalize).filter(Boolean);
  }catch(e){return []}
 }
 
-function saveRecords(){
+function persist(){
  try{
-  const data=JSON.stringify(records);
-  localStorage.setItem(KEY,data);
+  localStorage.setItem(KEY,JSON.stringify(records));
   const check=JSON.parse(localStorage.getItem(KEY)||"null");
-  if(!Array.isArray(check) || check.length!==records.length) throw new Error("verify");
-  return true;
+  return Array.isArray(check)&&check.length===records.length;
  }catch(e){return false}
 }
 
-function total(){
- return records.reduce((sum,r)=>sum+r.pnl,0);
+function sum(){return records.reduce((a,r)=>a+r.pnl,0)}
+function showStatus(message,type="ok"){
+ $("status").textContent=message;
+ $("status").className=type;
+}
+function makeRecord(r){
+ const row=document.createElement("div");row.className="record";
+ const info=document.createElement("div");
+ const title=document.createElement("strong");
+ title.textContent=r.direction==="buy"?"تمرین خرید":"تمرین فروش";
+ const detail=document.createElement("small");
+ detail.textContent=`ورود: ${r.entry} | خروج: ${r.exit} | حجم: ${r.quantity}`;
+ const date=document.createElement("small");
+ date.textContent=new Date(r.createdAt).toLocaleString("fa-IR");
+ info.append(title,detail,date);
+ const result=document.createElement("strong");
+ result.textContent=(r.pnl>0?"+":"")+money(r.pnl);
+ result.className=r.pnl>0?"green":r.pnl<0?"red":"";
+ row.append(info,result);return row;
+}
+
+function renderList(target,list){
+ const el=$(target);el.innerHTML="";
+ if(!list.length){el.className="empty";el.textContent="هنوز تمرینی ثبت نشده است.";return}
+ el.className="";
+ [...list].reverse().forEach(r=>el.append(makeRecord(r)));
 }
 
 function render(){
- const pnl=total();
- const wins=records.filter(r=>r.pnl>0).length;
- const losses=records.filter(r=>r.pnl<0).length;
- $("balance").textContent=money(START_BALANCE+pnl);
+ const pnl=sum();
+ const wins=records.filter(r=>r.pnl>0);
+ const losses=records.filter(r=>r.pnl<0);
+ const grossWin=wins.reduce((a,r)=>a+r.pnl,0);
+ const grossLoss=losses.reduce((a,r)=>a+r.pnl,0);
+ $("balance").textContent=money(START+pnl);
  $("totalPnl").textContent=money(pnl);
  $("totalPnl").className="stat "+(pnl>0?"green":pnl<0?"red":"");
- $("totalCount").textContent=fa(records.length);
- $("wins").textContent=fa(wins);
- $("losses").textContent=fa(losses);
-
- const history=$("history");
- if(!records.length){
-  history.innerHTML='<div class="empty">هنوز تمرینی ثبت نشده است.</div>';
- }else{
-  history.innerHTML="";
-  [...records].reverse().forEach((r,index)=>{
-   const item=document.createElement("div");
-   item.className="record";
-   const info=document.createElement("div");
-   const side=document.createElement("strong");
-   side.textContent=r.direction==="buy"?"تمرین خرید":"تمرین فروش";
-   const detail=document.createElement("small");
-   detail.textContent="ورود: "+r.entry+" | خروج: "+r.exit+" | حجم: "+r.quantity;
-   const date=document.createElement("small");
-   date.textContent=new Date(r.createdAt).toLocaleString("fa-IR");
-   info.append(side,detail,date);
-   const result=document.createElement("strong");
-   result.textContent=(r.pnl>0?"+":"")+money(r.pnl);
-   result.className=r.pnl>0?"green":r.pnl<0?"red":"";
-   item.append(info,result);
-   history.append(item);
-  });
- }
+ $("count").textContent=fa(records.length);
+ $("wins").textContent=fa(wins.length);
+ $("losses").textContent=fa(losses.length);
+ $("winRate").textContent=fa(records.length?Math.round(wins.length/records.length*100):0)+"٪";
+ $("grossWin").textContent=money(grossWin);
+ $("grossLoss").textContent=money(grossLoss);
+ $("best").textContent=money(records.length?Math.max(...records.map(r=>r.pnl)):0);
+ $("worst").textContent=money(records.length?Math.min(...records.map(r=>r.pnl)):0);
+ $("profileCount").textContent=fa(records.length);
+ renderList("history",records);
+ renderList("recent",records.slice(-3));
  drawChart();
 }
 
 function drawChart(){
  const canvas=$("chart");
- const rect=canvas.getBoundingClientRect();
- const ratio=window.devicePixelRatio||1;
- canvas.width=Math.max(300,rect.width)*ratio;
- canvas.height=190*ratio;
- const ctx=canvas.getContext("2d");
- ctx.scale(ratio,ratio);
- const w=canvas.width/ratio,h=190;
+ const w=Math.max(280,canvas.clientWidth);
+ const h=190,ratio=window.devicePixelRatio||1;
+ canvas.width=w*ratio;canvas.height=h*ratio;
+ const ctx=canvas.getContext("2d");ctx.scale(ratio,ratio);
  ctx.clearRect(0,0,w,h);
- const values=[START_BALANCE];
- records.forEach(r=>values.push(values[values.length-1]+r.pnl));
- const min=Math.min(...values,START_BALANCE)-10;
- const max=Math.max(...values,START_BALANCE)+10;
- const y=v=>h-18-((v-min)/(max-min||1))*(h-36);
- ctx.strokeStyle="#33445b";ctx.lineWidth=1;
- ctx.beginPath();ctx.moveTo(8,y(START_BALANCE));ctx.lineTo(w-8,y(START_BALANCE));ctx.stroke();
- if(values.length<2){
-  ctx.fillStyle="#9aabc0";ctx.font="12px Tahoma";ctx.textAlign="center";
-  ctx.fillText("پس از ثبت تمرین، نمودار نمایش داده می‌شود",w/2,h/2);
-  return;
+ const vals=[START];records.forEach(r=>vals.push(vals[vals.length-1]+r.pnl));
+ const min=Math.min(...vals)-10,max=Math.max(...vals)+10;
+ const y=v=>h-18-(v-min)/(max-min||1)*(h-36);
+ ctx.strokeStyle="#60738b";ctx.beginPath();
+ ctx.moveTo(8,y(START));ctx.lineTo(w-8,y(START));ctx.stroke();
+ if(vals.length===1){
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted");
+  ctx.font="12px Tahoma";ctx.textAlign="center";
+  ctx.fillText("با ثبت تمرین نمودار ساخته می‌شود",w/2,h/2);return;
  }
  ctx.strokeStyle="#e8bd57";ctx.lineWidth=2;ctx.beginPath();
- values.forEach((v,i)=>{
-  const x=10+i*(w-20)/(values.length-1);
+ vals.forEach((v,i)=>{
+  const x=10+i*(w-20)/(vals.length-1);
   if(i===0)ctx.moveTo(x,y(v));else ctx.lineTo(x,y(v));
  });
  ctx.stroke();
 }
 
+function loadProfile(){
+ try{
+  const p=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");
+  $("username").value=p.name||"";
+  $("userEmail").value=p.email||"";
+ }catch(e){}
+}
+function loadSettings(){
+ try{
+  const s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}");
+  $("theme").value=s.theme==="light"?"light":"dark";
+  document.body.classList.toggle("light",s.theme==="light");
+ }catch(e){}
+}
+
+document.querySelectorAll("nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");
+  $(btn.dataset.page).classList.add("active");
+  if(btn.dataset.page==="reports")drawChart();
+ });
+});
+
 $("calculate").addEventListener("click",()=>{
  const direction=$("direction").value;
- const entry=Number($("entry").value);
- const exit=Number($("exit").value);
- const quantity=Number($("quantity").value);
+ const entry=Number($("entry").value),exit=Number($("exit").value),quantity=Number($("quantity").value);
  if(!Number.isFinite(entry)||!Number.isFinite(exit)||!Number.isFinite(quantity)||entry<=0||exit<=0||quantity<=0){
-  lastCalculation=null;$("preview").textContent="اطلاعات را درست وارد کن.";
-  showStatus("قیمت‌ها و حجم باید عددی بزرگ‌تر از صفر باشند.","error");return;
+  pending=null;$("preview").textContent="اطلاعات ورودی معتبر نیست.";
+  showStatus("قیمت‌ها و حجم باید بزرگ‌تر از صفر باشند.","error");return;
  }
  const pnl=direction==="buy"?(exit-entry)*quantity:(entry-exit)*quantity;
- lastCalculation={direction,entry,exit,quantity,pnl};
+ pending={direction,entry,exit,quantity,pnl};
  $("preview").textContent=(pnl>0?"+":"")+money(pnl);
  $("preview").className="stat "+(pnl>0?"green":pnl<0?"red":"gold");
- showStatus("محاسبه انجام شد. برای ذخیره، دکمه ثبت تمرین را بزن.","ok");
+ showStatus("محاسبه انجام شد؛ برای ثبت، دکمه ذخیره را بزن.","ok");
 });
 
 $("save").addEventListener("click",()=>{
- if(!lastCalculation){
-  showStatus("ابتدا نتیجه تمرین را محاسبه کن.","error");return;
+ if(!pending){showStatus("ابتدا نتیجه تمرین را محاسبه کن.","error");return}
+ const r={...pending,id:String(Date.now()),createdAt:new Date().toISOString()};
+ records.push(r);
+ if(!persist()){
+  records.pop();showStatus("ذخیره انجام نشد. فضای مرورگر را بررسی کن.","error");return;
  }
- const record={...lastCalculation,id:String(Date.now()),createdAt:new Date().toISOString()};
- records.push(record);
- if(!saveRecords()){
-  records.pop();
-  showStatus("ذخیره انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کن.","error");return;
- }
- lastCalculation=null;
+ pending=null;
+ $("entry").value="";$("exit").value="";$("quantity").value="";
  $("preview").textContent="تمرین با موفقیت ثبت شد.";
  $("preview").className="stat green";
- $("entry").value="";$("exit").value="";$("quantity").value="";
- showStatus("تمرین با موفقیت ذخیره شد و در تاریخچه قرار گرفت.","ok");
+ showStatus("تمرین ذخیره شد و به تاریخچه اضافه شد.","ok");
  render();
 });
 
+$("saveProfile").addEventListener("click",()=>{
+ const profile={name:$("username").value.trim(),email:$("userEmail").value.trim()};
+ try{
+  localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
+  $("profileStatus").textContent="پروفایل با موفقیت ذخیره شد.";
+ }catch(e){$("profileStatus").textContent="ذخیره پروفایل ممکن نشد."}
+});
+
+$("saveSettings").addEventListener("click",()=>{
+ const settings={theme:$("theme").value};
+ try{
+  localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
+  document.body.classList.toggle("light",settings.theme==="light");
+  alert("تنظیمات ذخیره شد.");
+  drawChart();
+ }catch(e){alert("ذخیره تنظیمات انجام نشد.")}
+});
+
 $("backup").addEventListener("click",()=>{
- const data={app:"DIDBAN GOLD AI",version:5,records};
+ const data={app:"DIDBAN GOLD AI",version:6,records};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
  a.href=url;a.download="didban-gold-backup.json";a.click();
  URL.revokeObjectURL(url);
- showStatus("فایل پشتیبان آماده شد.","ok");
 });
 
 $("restoreBtn").addEventListener("click",()=>$("restoreFile").click());
@@ -275,27 +380,28 @@ $("restoreFile").addEventListener("change",async e=>{
  try{
   const parsed=JSON.parse(await file.text());
   const list=Array.isArray(parsed)?parsed:parsed.records;
-  if(!Array.isArray(list))throw new Error("bad");
-  const imported=list.map(normalizeRecord).filter(Boolean);
+  if(!Array.isArray(list))throw new Error();
+  const imported=list.map(normalize).filter(Boolean);
   if(!confirm("تاریخچه فعلی با اطلاعات فایل جایگزین شود؟"))return;
-  const old=records;
-  records=imported;
-  if(!saveRecords()){records=old;throw new Error("save");}
-  render();showStatus("بازیابی اطلاعات با موفقیت انجام شد.","ok");
- }catch(err){showStatus("فایل معتبر نیست یا ذخیره‌سازی انجام نشد.","error");}
+  const old=records;records=imported;
+  if(!persist()){records=old;throw new Error()}
+  render();alert("بازیابی با موفقیت انجام شد.");
+ }catch(err){alert("فایل معتبر نیست یا ذخیره‌سازی انجام نشد.")}
  e.target.value="";
 });
 
 $("reset").addEventListener("click",()=>{
- if(!confirm("آیا مطمئنی که می‌خواهی تمام تمرین‌ها پاک شوند؟"))return;
+ if(!confirm("تمام تمرین‌ها پاک شوند؟ این کار برگشت‌پذیر نیست."))return;
  const old=records;records=[];
- if(!saveRecords()){records=old;showStatus("پاک‌سازی ذخیره نشد.","error");return;}
- lastCalculation=null;$("preview").textContent="—";render();
- showStatus("تاریخچه تمرین‌ها پاک شد.","ok");
+ if(!persist()){records=old;alert("پاک‌سازی انجام نشد.");return}
+ pending=null;render();alert("تاریخچه پاک شد.");
 });
 
-records=loadRecords();
+records=load();
+loadProfile();
+loadSettings();
 render();
+window.addEventListener("resize",drawChart);
 </script>
 </body>
 </html>
