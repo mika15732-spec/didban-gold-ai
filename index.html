@@ -5,29 +5,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1220">
-<title>دیدبان طلا | DIDBAN GOLD AI</title>
+<title>دیدبان طلا | نسخه چهارم</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1220;color:#f5f6fa;font-family:Tahoma,Arial}
-header{padding:24px 18px;background:#111c2d;border-bottom:1px solid #293950}
+header{padding:23px 18px;background:#111c2d;border-bottom:1px solid #293950}
 .brand{color:#e7bd62;font-size:13px}
-h1{font-size:26px;margin:12px 0}
-.subtitle,.small,.label{color:#aab8ca;font-size:13px;line-height:2}
-main{max-width:650px;margin:auto;padding:16px}
-.notice{background:#382d19;color:#f5d99c;padding:14px;border-radius:13px;font-size:12px;line-height:2}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+h1{font-size:25px;margin:12px 0}
+main{max-width:650px;margin:auto;padding:15px}
+.notice{background:#382d19;color:#f5d99c;padding:13px;border-radius:13px;font-size:12px;line-height:2}
 .card{background:#172438;border:1px solid #2b3c54;border-radius:16px;padding:17px;margin-top:13px}
-.value{font-size:25px;color:#e7bd62;margin-top:9px}
-.status{color:#8ed6ad}
-nav{display:flex;gap:7px;margin:16px 0}
-button{border:0;border-radius:11px;padding:13px 8px;font-weight:bold;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.label{font-size:12px;color:#aab8ca}
+.value{font-size:24px;color:#e7bd62;margin-top:9px}
+nav{display:flex;gap:6px;margin:15px 0}
+button{border:0;border-radius:10px;padding:13px 9px;font-weight:bold;font-size:13px}
 nav button{flex:1;background:#263750;color:white}
-nav button.active,.period button.active{background:#e7bd62;color:#172033}
+nav button.active,.primary{background:#e7bd62;color:#172033}
 .panel{display:none}.panel.active{display:block}
-.period{display:flex;gap:7px;margin:12px 0}
-.period button{flex:1;background:#263750;color:#fff}
-canvas{width:100%;height:230px;display:block}
-.chart-info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+input,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #40516a;border-radius:10px;background:#0e1929;color:white;font-size:15px}
+label{font-size:13px;color:#c4cede}
+.primary{width:100%;margin-top:7px}
+.secondary{background:#34445c;color:white;width:100%;margin-top:8px}
+.small{font-size:12px;color:#aab8ca;line-height:2}
+.good{color:#8ed6ad}.bad{color:#ff9b9b}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+td,th{padding:10px 5px;border-bottom:1px solid #34445c;text-align:right}
 footer{text-align:center;color:#8190a5;font-size:12px;padding:25px}
 </style>
 </head>
@@ -35,142 +38,181 @@ footer{text-align:center;color:#8190a5;font-size:12px;padding:25px}
 <header>
 <div class="brand">DIDBAN GOLD AI</div>
 <h1>دیدبان طلا</h1>
-<div class="subtitle">اول یادگیری، بعد تحلیل، همیشه مدیریت ریسک</div>
+<div class="small">آموزش، شبیه‌سازی و مدیریت ریسک</div>
 </header>
 <main>
 <div class="notice">
-نسخه آموزشی و آزمایشی است. نمودار و قیمت‌های این صفحه ساختگی هستند و به بازار واقعی یا صرافی متصل نیستند.
+این برنامه فقط آموزشی است. قیمت‌ها و تمرین‌ها ساختگی‌اند. هیچ اتصال به صرافی یا امکان معامله واقعی وجود ندارد.
 </div>
 
 <div class="grid">
 <div class="card">
-<div class="label">سرمایه مجازی</div>
-<div class="value">$10,000</div>
+<div class="label">موجودی مجازی</div>
+<div class="value" id="balance">$10,000.00</div>
 </div>
 <div class="card">
-<div class="label">وضعیت سامانه</div>
-<div class="value status" style="font-size:17px">آموزشی</div>
+<div class="label">نتیجه تمرین‌ها</div>
+<div class="value" id="total">$0.00</div>
 </div>
 </div>
 
 <nav>
 <button class="active" onclick="tab('home',this)">نمای کلی</button>
-<button onclick="tab('learn',this)">آموزش</button>
-<button onclick="tab('risk',this)">مدیریت ریسک</button>
+<button onclick="tab('lab',this)">آزمایشگاه</button>
+<button onclick="tab('history',this)">تاریخچه</button>
 </nav>
 
 <section id="home" class="panel active">
 <div class="card">
-<h3>نمودار آموزشی طلا | XAU/USD</h3>
-<div class="chart-info">
-<span class="label">قیمت نمونه</span>
-<strong class="value" id="price">$2,350.00</strong>
-</div>
-<div class="period">
-<button class="active" onclick="changePeriod(0,this)">۱۵ دقیقه</button>
-<button onclick="changePeriod(1,this)">۱ ساعت</button>
-<button onclick="changePeriod(2,this)">۴ ساعت</button>
-</div>
-<canvas id="chart"></canvas>
-<p class="small" id="periodText">نمایش داده‌های ساختگی در بازه ۱۵ دقیقه</p>
+<h3>طلا | XAU/USD</h3>
+<div class="label">قیمت نمونه، غیرزنده</div>
+<div class="value">$2,350.00</div>
+<p class="small">این عدد فقط برای تمرین محاسباتی است.</p>
 </div>
 <div class="card">
-<h3>موتور تحلیل هوشمند</h3>
-<div class="status">در حال توسعه</div>
-<p class="small">تحلیل خودکار هنوز فعال نیست. این نمودار فقط برای آموزش و آشنایی با محیط برنامه است.</p>
+<h3>وضعیت سامانه</h3>
+<p class="good">آموزشی و شبیه‌سازی</p>
+<p class="small">هیچ سفارش واقعی ثبت نمی‌شود.</p>
 </div>
 </section>
 
-<section id="learn" class="panel">
+<section id="lab" class="panel">
 <div class="card">
-<h3>آموزش ابزارهای تحلیل</h3>
-<p><b>EMA</b></p>
-<p class="small">میانگین متحرک نمایی برای بررسی روند قیمت.</p>
-<p><b>RSI</b></p>
-<p class="small">شاخصی برای بررسی قدرت حرکت قیمت.</p>
-<p><b>نمودار قیمت</b></p>
-<p class="small">نمایش تغییرات قیمت در طول زمان.</p>
+<h3>ماشین‌حساب تمرین مجازی</h3>
+<p class="small">قیمت‌ها و تعداد واحدها را برای یک مثال آموزشی وارد کن.</p>
+
+<label>نوع تمرین</label>
+<select id="direction">
+<option value="buy">خرید فرضی</option>
+<option value="sell">فروش فرضی</option>
+</select>
+
+<label>قیمت فرضی ورود</label>
+<input id="entry" type="number" inputmode="decimal" placeholder="مثلاً 2350">
+
+<label>قیمت فرضی خروج</label>
+<input id="exit" type="number" inputmode="decimal" placeholder="مثلاً 2360">
+
+<label>تعداد واحد فرضی</label>
+<input id="quantity" type="number" inputmode="decimal" placeholder="مثلاً 1">
+
+<button class="primary" onclick="calculate()">محاسبه سود و زیان</button>
+<div id="result" class="small" style="margin-top:12px">نتیجه محاسبه اینجا نمایش داده می‌شود.</div>
+<button class="secondary" onclick="savePractice()">ثبت در دفتر تمرین</button>
+<p class="small">محاسبه ساده و فرضی است؛ کارمزد، اختلاف قیمت و شرایط واقعی بازار در آن لحاظ نشده‌اند.</p>
 </div>
 </section>
 
-<section id="risk" class="panel">
+<section id="history" class="panel">
 <div class="card">
-<h3>قوانین ایمنی پروژه</h3>
-<p class="small">• فقط سرمایه مجازی استفاده می‌شود.</p>
-<p class="small">• هیچ اتصال به حساب صرافی وجود ندارد.</p>
-<p class="small">• معامله واقعی و اهرم فعال نیست.</p>
-<p class="small">• داده‌ها و نتایج این نسخه ساختگی هستند.</p>
+<h3>دفتر تمرین‌ها</h3>
+<div id="historyList" class="small">هنوز تمرینی ثبت نشده است.</div>
+<button class="secondary" onclick="resetAll()">پاک‌کردن تاریخچه و بازنشانی موجودی</button>
 </div>
 </section>
 
-<footer>DIDBAN GOLD AI · نسخه سوم آزمایشی</footer>
+<footer>DIDBAN GOLD AI · نسخه چهارم آزمایشی</footer>
 </main>
 
 <script>
+const START=10000;
+let records=[];
+let lastResult=null;
+
+try{
+records=JSON.parse(localStorage.getItem('didban_records')||'[]');
+if(!Array.isArray(records))records=[];
+}catch(e){records=[];}
+
+function saveData(){
+try{
+localStorage.setItem('didban_records',JSON.stringify(records));
+}catch(e){
+alert('ذخیره‌سازی در این مرورگر در دسترس نیست.');
+}
+}
+
 function tab(id,button){
 document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
 button.classList.add('active');
-if(id==='home') drawChart(currentPeriod);
+if(id==='history')renderHistory();
 }
 
-const datasets=[
-[2340,2345,2342,2350,2347,2353,2349,2355,2351,2358,2354,2360,2356,2350,2354,2362,2358,2350],
-[2318,2325,2322,2330,2327,2335,2332,2340,2337,2344,2341,2350,2346,2353,2350,2358,2354,2350],
-[2280,2290,2285,2300,2295,2310,2305,2320,2315,2330,2325,2340,2335,2350,2345,2360,2355,2350]
-];
-const labels=['۱۵ دقیقه','۱ ساعت','۴ ساعت'];
-let currentPeriod=0;
-
-function changePeriod(index,button){
-currentPeriod=index;
-document.querySelectorAll('.period button').forEach(x=>x.classList.remove('active'));
-button.classList.add('active');
-document.getElementById('periodText').textContent='نمایش داده‌های ساختگی در بازه '+labels[index];
-drawChart(index);
+function money(n){
+return '$'+Number(n).toFixed(2);
 }
 
-function drawChart(index){
-const canvas=document.getElementById('chart');
-if(!canvas)return;
-const ctx=canvas.getContext('2d');
-const w=canvas.clientWidth;
-const h=230;
-const ratio=window.devicePixelRatio||1;
-canvas.width=w*ratio;
-canvas.height=h*ratio;
-ctx.scale(ratio,ratio);
-ctx.clearRect(0,0,w,h);
-const data=datasets[index];
-const min=Math.min(...data)-10;
-const max=Math.max(...data)+10;
-const x=i=>10+i*(w-20)/(data.length-1);
-const y=v=>h-15-(v-min)*(h-30)/(max-min);
-ctx.strokeStyle='#34445d';
-ctx.lineWidth=1;
-for(let i=0;i<5;i++){
-let yy=15+i*(h-30)/4;
-ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();
+function getBalance(){
+return START+records.reduce((sum,r)=>sum+r.pnl,0);
 }
-ctx.beginPath();
-data.forEach((v,i)=>i===0?ctx.moveTo(x(i),y(v)):ctx.lineTo(x(i),y(v)));
-ctx.strokeStyle='#e7bd62';
-ctx.lineWidth=2.5;
-ctx.stroke();
-ctx.lineTo(x(data.length-1),h-15);
-ctx.lineTo(x(0),h-15);
-ctx.closePath();
-ctx.fillStyle='rgba(231,189,98,0.10)';
-ctx.fill();
-ctx.beginPath();
-ctx.arc(x(data.length-1),y(data[data.length-1]),4,0,Math.PI*2);
-ctx.fillStyle='#e7bd62';
-ctx.fill();
-document.getElementById('price').textContent='$'+data[data.length-1].toFixed(2);
+
+function updateDashboard(){
+let total=records.reduce((sum,r)=>sum+r.pnl,0);
+document.getElementById('balance').textContent=money(getBalance());
+let t=document.getElementById('total');
+t.textContent=(total>=0?'+':'')+money(total);
+t.className='value '+(total>=0?'good':'bad');
 }
-window.addEventListener('resize',()=>drawChart(currentPeriod));
-drawChart(0);
+
+function calculate(){
+let entry=Number(document.getElementById('entry').value);
+let exit=Number(document.getElementById('exit').value);
+let quantity=Number(document.getElementById('quantity').value);
+let direction=document.getElementById('direction').value;
+
+if(!Number.isFinite(entry)||!Number.isFinite(exit)||!Number.isFinite(quantity)||entry<=0||exit<=0||quantity<=0){
+alert('لطفاً هر سه مقدار را به‌درستی وارد کن.');
+lastResult=null;
+return;
+}
+let pnl=(direction==='buy'?exit-entry:entry-exit)*quantity;
+lastResult={entry,exit,quantity,direction,pnl};
+let result=document.getElementById('result');
+result.innerHTML='نتیجه فرضی: <strong class="'+(pnl>=0?'good':'bad')+'">'+(pnl>=0?'+':'')+money(pnl)+'</strong><br>این فقط یک محاسبه آموزشی است.';
+}
+
+function savePractice(){
+if(!lastResult){
+alert('ابتدا محاسبه را انجام بده.');
+return;
+}
+if(getBalance()+lastResult.pnl<0){
+alert('این مثال از موجودی مجازی بیشتر است و ثبت نمی‌شود.');
+return;
+}
+records.unshift({...lastResult,date:new Date().toLocaleDateString('fa-IR')});
+saveData();
+lastResult=null;
+document.getElementById('result').textContent='تمرین در دفتر ثبت شد.';
+updateDashboard();
+renderHistory();
+}
+
+function renderHistory(){
+let box=document.getElementById('historyList');
+if(records.length===0){
+box.textContent='هنوز تمرینی ثبت نشده است.';
+return;
+}
+let html='<table><tr><th>نوع</th><th>نتیجه</th><th>تاریخ</th></tr>';
+records.forEach(r=>{
+html+='<tr><td>'+(r.direction==='buy'?'خرید فرضی':'فروش فرضی')+'</td><td class="'+(r.pnl>=0?'good':'bad')+'">'+(r.pnl>=0?'+':'')+money(r.pnl)+'</td><td>'+r.date+'</td></tr>';
+});
+html+='</table>';
+box.innerHTML=html;
+}
+
+function resetAll(){
+if(!confirm('تمام تمرین‌ها پاک شوند و موجودی به ۱۰ هزار دلار برگردد؟'))return;
+records=[];
+saveData();
+updateDashboard();
+renderHistory();
+}
+
+updateDashboard();
 </script>
 </body>
 </html>
